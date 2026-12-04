@@ -5,6 +5,7 @@ using EventBusSystem;
 using Scene_Management;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace Gameplay.Managers
 {
@@ -134,21 +135,43 @@ namespace Gameplay.Managers
         }
         #endregion
 
+        public void InstantWin()
+        {
+            if (!_challengeActive) return;
+
+            _score = _scoreTarget;
+            _uiManager?.ChangeChallengeScore(_score, _scoreTarget);
+            EndChallenge(won: true);
+            minigameCompletionUI.ShowCompletionGoal(_score);
+        }
+
         void EndChallenge(bool won)
         {
             _challengeActive = false;
             ChallengeDone = true;
+            StopAllCoroutines();
 
             if (_ballLauncher != null) _ballLauncher.autoLaunch = false;
             _goalsManager?.SetCollidersEnabled(false);
 
             TimeScaleManager.PauseGame();
             _uiManager?.ShowChallengeResult(won, _score, _scoreTarget);
+
+            if (minigameCompletionUI.continueCampaignOnFinish && MatchFlow.Match?.Settings.LevelData == null)
+            {
+                minigameCompletionUI.continueCampaignOnFinish = false;
+                minigameCompletionUI.onFinish.AddListener(ExitToMenu);
+            }
         }
 
         public void ExitToMenu()
         {
             TimeScaleManager.SetDefaultTimeScale();
+            if (PersistentObjects.Instance == null)
+            {
+                SceneManager.LoadScene(SceneName.MainMenu.ToString());
+                return;
+            }
             EventBus<OnLoadScene>.Raise(new OnLoadScene(SceneName.MainMenu));
         }
     }

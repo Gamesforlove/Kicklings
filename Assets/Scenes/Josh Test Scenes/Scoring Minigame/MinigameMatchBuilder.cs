@@ -20,18 +20,23 @@ public class MinigameMatchBuilder : MonoBehaviour
 
     public void BuildMatch()
     {
-        MatchSettings matchSettings = new MatchSettings.Builder()
-            .WithNumberOfPlayers(matchDataSO.MatchSettings.NumberOfPlayers)
-            .WithLeftShirtIndex(matchDataSO.MatchSettings.LeftSideShirtIndex)
-            .WithLeftShoesIndex(matchDataSO.MatchSettings.LeftSideShoesIndex)
-            .WithLeftCountryImageIndex(matchDataSO.MatchSettings.LeftCountryImageIndex)
-            .WithRightShirtIndex(matchDataSO.MatchSettings.RightSideShirtIndex)
-            .WithRightShoesIndex(matchDataSO.MatchSettings.RightSideShoesIndex)
-            .WithRightCountryImageIndex(matchDataSO.MatchSettings.RightCountryImageIndex)
-            .WithIsCampaignMatch(true)
-            .Build();
+        // Keep the level and replay state supplied by CampaignTracker.
+        if (MatchFlow.Match is not CampaignMatch || MatchFlow.Match.Settings.LevelData == null)
+        {
+            MatchSettings matchSettings = new MatchSettings.Builder()
+                .WithNumberOfPlayers(matchDataSO.MatchSettings.NumberOfPlayers)
+                .WithLeftShirtIndex(matchDataSO.MatchSettings.LeftSideShirtIndex)
+                .WithLeftShoesIndex(matchDataSO.MatchSettings.LeftSideShoesIndex)
+                .WithLeftCountryImageIndex(matchDataSO.MatchSettings.LeftCountryImageIndex)
+                .WithRightShirtIndex(matchDataSO.MatchSettings.RightSideShirtIndex)
+                .WithRightShoesIndex(matchDataSO.MatchSettings.RightSideShoesIndex)
+                .WithRightCountryImageIndex(matchDataSO.MatchSettings.RightCountryImageIndex)
+                .WithIsCampaignMatch(true)
+                .Build();
 
-        MatchFlow.GetCampaignMatch(matchSettings); // sets MatchFlow.Match only; CreateCampaignMatch also raises OnLoadScene
+            MatchFlow.GetCampaignMatch(matchSettings); // sets MatchFlow.Match only; CreateCampaignMatch also raises OnLoadScene
+        }
+
         ScoringChallengeManager.enabled = true;
         ScoringChallengeManager.StartChallenge();
     }

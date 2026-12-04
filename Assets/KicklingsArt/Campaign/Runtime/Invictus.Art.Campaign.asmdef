@@ -1,0 +1,7 @@
+{
+  "name": "Invictus.Art.Campaign",
+  "references": [
+    "Invictus.Art.Common",
+    "Unity.TextMeshPro"
+  ]
+}
