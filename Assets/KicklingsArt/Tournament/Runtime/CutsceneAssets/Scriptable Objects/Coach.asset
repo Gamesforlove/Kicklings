@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2dd9ff6ca9fc87409ad1abfeb698ded, type: 3}
+  m_Name: Coach
+  m_EditorClassIdentifier: 
+  <actorName>k__BackingField: Coach
+  <actorSprite>k__BackingField: {fileID: 589410320059546426, guid: 96ddc7a663d918c40b5d163723a003e7, type: 3}
+  <actorAnimatorController>k__BackingField: {fileID: 9100000, guid: fef51dce1adb9dc44b12711cb0eeaed7, type: 2}
+  <actorThemeColor>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <actorVoice>k__BackingField: {fileID: 0}
+  <actorVoicePitch>k__BackingField: 0

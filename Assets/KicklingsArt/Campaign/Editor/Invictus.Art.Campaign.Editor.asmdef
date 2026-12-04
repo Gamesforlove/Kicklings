@@ -1,0 +1,9 @@
+{
+  "name": "Invictus.Art.Campaign.Editor",
+  "references": [
+    "Invictus.Art.Campaign"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

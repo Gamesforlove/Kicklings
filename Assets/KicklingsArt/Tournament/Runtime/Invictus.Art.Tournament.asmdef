@@ -1,0 +1,16 @@
+{
+    "name": "Invictus.Art.Tournament",
+    "rootNamespace": "",
+    "references": [
+        "Invictus.Art.Common"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

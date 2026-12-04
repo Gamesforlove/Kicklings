@@ -1,0 +1,7 @@
+{
+  "name": "Invictus.Art.Common",
+  "references": [
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ]
+}
