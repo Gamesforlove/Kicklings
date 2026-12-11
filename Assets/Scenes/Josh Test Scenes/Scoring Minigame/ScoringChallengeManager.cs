@@ -1,23 +1,25 @@
-using System;
 using System.Collections;
 using CommonDataTypes;
 using EventBusSystem;
 using Scene_Management;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Gameplay.Managers
 {
-    public class ScoringChallengeManager : MatchManager
+    public class ScoringChallengeManager : MonoBehaviour
     {
+        [Header("Systems (all required)")]
         [SerializeField] UiManager _uiManager;
-        [SerializeField] PlayersManager _playersManager;  
-        [SerializeField] BallLauncher _ballLauncher;      
-        [SerializeField] GoalsManager _goalsManager;       
+        [SerializeField] PlayersManager _playersManager;
+        [SerializeField] BallLauncher _ballLauncher;
+        [SerializeField] GoalsManager _goalsManager;
+
+        [Header("Optional")]
+        [SerializeField] MinigameCompletionUI minigameCompletionUI;
+
         [Header("Challenge Settings")]
         [SerializeField] int _scoreTarget = 10;
         [SerializeField] float _challengeDuration = 60f;
-        [SerializeField] MinigameCompletionUI minigameCompletionUI;
 
         int _score;
         float _timeRemaining;
@@ -25,9 +27,9 @@ namespace Gameplay.Managers
         bool _playerSpawned;
 
         public static ScoringChallengeManager Instance { get; private set; }
-        private void Awake() => Instance = this;
-
         public bool ChallengeDone { get; private set; }
+
+        void Awake() => Instance = this;
 
         void OnEnable()
         {
@@ -40,23 +42,55 @@ namespace Gameplay.Managers
             EventBus<GoalEvent>.OnEvent -= OnGoalEvent;
             EventBus<OutEvent>.OnEvent -= OnOutEvent;
         }
-
-        public override void SetNewMatch(Match match)
+        
+        void OnDestroy()
         {
+            TimeScaleManager.SetDefaultTimeScale();
+        }
+
+        void Start()
+        {
+            if (!ValidateReferences()) return;
+            if (MatchFlow.Match == null)
+            {
+                Debug.LogError(
+                    $"{nameof(ScoringChallengeManager)}: MatchFlow.Match is null. This scene expects to be " +
+                    "entered from the game flow, which creates the match; it does not create one itself.", this);
+                return;
+            }
+
             StartChallenge();
+        }
+
+        // Reports every missing reference at once instead of failing silently later.
+        bool ValidateReferences()
+        {
+            bool ok = true;
+            ok &= Require(_uiManager, nameof(_uiManager));
+            ok &= Require(_playersManager, nameof(_playersManager));
+            ok &= Require(_ballLauncher, nameof(_ballLauncher));
+            ok &= Require(_goalsManager, nameof(_goalsManager));
+            return ok;
+        }
+
+        bool Require(Object reference, string fieldName)
+        {
+            if (reference != null) return true;
+            Debug.LogError($"{nameof(ScoringChallengeManager)}: '{fieldName}' is not assigned.", this);
+            return false;
         }
 
         public void StartChallenge()
         {
-
             if (!_playerSpawned)
             {
-                _playersManager?.SpawnSinglePlayer();
+                _playersManager.SpawnSinglePlayer();
                 _playerSpawned = true;
             }
             else
             {
-                _playersManager?.ResetPlayers();
+                // Retry: the player already exists and has fully initialized, so reset it.
+                _playersManager.ResetPlayers();
             }
 
             _score = 0;
@@ -64,12 +98,12 @@ namespace Gameplay.Managers
             _challengeActive = true;
             ChallengeDone = false;
 
-            _uiManager?.ChangeChallengeScore(_score, _scoreTarget);
-            _uiManager?.InitializeChallengeTimer(_challengeDuration);
-            _uiManager?.UpdateTimer(_timeRemaining);
+            _uiManager.ChangeChallengeScore(_score, _scoreTarget);
+            _uiManager.InitializeChallengeTimer(_challengeDuration);
+            _uiManager.UpdateTimer(_timeRemaining);
 
-            _goalsManager?.SetCollidersEnabled(true);
-            if (_ballLauncher != null) _ballLauncher.autoLaunch = true;
+            _goalsManager.SetCollidersEnabled(true);
+            _ballLauncher.autoLaunch = true;
 
             TimeScaleManager.SetGameplayTimeScale();
         }
@@ -79,13 +113,10 @@ namespace Gameplay.Managers
             if (!_challengeActive) return;
 
             _timeRemaining -= Time.deltaTime;
-            _uiManager?.UpdateTimer(Mathf.Max(_timeRemaining, 0f));
+            _uiManager.UpdateTimer(Mathf.Max(_timeRemaining, 0f));
 
             if (_timeRemaining <= 0f)
-            {
                 EndChallenge(won: false);
-                minigameCompletionUI.ShowCompletionGoal(_score);
-            }
         }
 
         #region OnGoal
@@ -94,18 +125,16 @@ namespace Gameplay.Managers
             if (!_challengeActive) return;
 
             _score++;
-            _uiManager?.ChangeChallengeScore(_score, _scoreTarget);
+            _uiManager.ChangeChallengeScore(_score, _scoreTarget);
 
             if (_score >= _scoreTarget)
             {
                 EndChallenge(won: true);
-                minigameCompletionUI.ShowCompletionGoal(_score);
                 return;
             }
-            
+
             _goalsManager.SetCollidersEnabled(false);
             StartCoroutine(OnGoalEventRoutine(payload));
-            
         }
 
         IEnumerator OnGoalEventRoutine(GoalEvent payload)
@@ -136,14 +165,22 @@ namespace Gameplay.Managers
 
         void EndChallenge(bool won)
         {
+            if (!_challengeActive) return; 
+
             _challengeActive = false;
             ChallengeDone = true;
 
-            if (_ballLauncher != null) _ballLauncher.autoLaunch = false;
-            _goalsManager?.SetCollidersEnabled(false);
+
+            StopAllCoroutines();
+
+            _ballLauncher.autoLaunch = false;
+            _goalsManager.SetCollidersEnabled(false);
 
             TimeScaleManager.PauseGame();
-            _uiManager?.ShowChallengeResult(won, _score, _scoreTarget);
+            _uiManager.ShowChallengeResult(won, _score, _scoreTarget);
+
+            if (minigameCompletionUI != null)
+                minigameCompletionUI.ShowCompletionGoal(_score);
         }
 
         public void ExitToMenu()

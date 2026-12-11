@@ -832,25 +832,51 @@ Transform:
   - {fileID: 1722313585}
   m_Father: {fileID: 1950850750}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &946786754 stripped
+--- !u!1 &992983765
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 4503193597074994680, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
-  m_PrefabInstance: {fileID: 914469804319679896}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &946786757
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 992983767}
+  - component: {fileID: 992983766}
+  m_Layer: 0
+  m_Name: MinigameTester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &992983766
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946786754}
+  m_GameObject: {fileID: 992983765}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847f153276d973545accb8b1a50c48d7, type: 3}
+  m_Script: {fileID: 11500000, guid: c29bd606945faf94b9a4344e06a0f259, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  matchBuilders:
-  - {fileID: 1324392073}
+  _isCampaignMatch: 1
+--- !u!4 &992983767
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 992983765}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.8981416, y: -3.0070233, z: 0.005103524}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1007675215
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,7 +958,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 19.2, y: 10.8}
+  m_Size: {x: 4.8, y: 2.7}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -985,21 +1011,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _uiManager: {fileID: 1617595365}
   _playersManager: {fileID: 1613009694}
-  _ballManager: {fileID: 0}
-  _goalsManager: {fileID: 1722313586}
-  _abilityTestingManager: {fileID: 0}
-  _leftSideData: {fileID: 0}
-  _rightSideData: {fileID: 0}
-  ScriptedGoalEventInstead:
-    m_PersistentCalls:
-      m_Calls: []
-  _uiManager: {fileID: 1617595365}
-  _playersManager: {fileID: 1613009694}
   _ballLauncher: {fileID: 1657738698}
   _goalsManager: {fileID: 1722313586}
+  minigameCompletionUI: {fileID: 23269774}
   _scoreTarget: 9
   _challengeDuration: 90
-  minigameCompletionUI: {fileID: 23269774}
 --- !u!1 &1165132585
 GameObject:
   m_ObjectHideFlags: 0
@@ -1045,6 +1061,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _ballSpawner: {fileID: 1756289070}
+  _unreachableFallbackDelay: 10
+  _dropFallbackGracePeriod: 12
+  _reachableHorizontalLimit: 8.75
+  _minimumReachableHeight: -3
+  _maximumReachableHeight: 4.5
+  _reachabilityPredictionTime: 1.25
+  _reachabilityPredictionSteps: 4
 --- !u!1 &1295270893
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,39 +1099,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1970829690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1324392071 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1066825971278302887, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
-  m_PrefabInstance: {fileID: 914469804319679896}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1324392073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324392071}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d33cb27277bc624591d213bc6890714, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  matchDataSO: {fileID: 11400000, guid: 27bcef690f840b54c8b8dea75b9062cb, type: 2}
-  ScoringChallengeManager: {fileID: 1029011213}
---- !u!114 &1324392075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324392071}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fa4a2b15bc7e3240ae5e420fbb76858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  matchDataSO: {fileID: 11400000, guid: 27bcef690f840b54c8b8dea75b9062cb, type: 2}
-  matchManager: {fileID: 1029011213}
 --- !u!1 &1423391566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1452,6 +1442,7 @@ MonoBehaviour:
   - {fileID: 550765043}
   oneOnOneForCampaign: 0
   justPlayerForCampaign: 1
+  _entityScaleMultiplier: 1
 --- !u!1001 &1617595364
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2687,16 +2678,7 @@ PrefabInstance:
     - {fileID: 7216415375650058457, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4503193597074994680, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 946786757}
-    - targetCorrespondingSourceObject: {fileID: 1066825971278302887, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1324392073}
-    - targetCorrespondingSourceObject: {fileID: 1066825971278302887, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1324392075}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 892edaa1f28495a46b4808df698599d0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -2707,3 +2689,4 @@ SceneRoots:
   - {fileID: 1950850750}
   - {fileID: 1731477541}
   - {fileID: 914469804319679896}
+  - {fileID: 992983767}
