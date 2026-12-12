@@ -3,6 +3,7 @@ using DG.Tweening;
 using EventBusSystem;
 using Gameplay.CharacterComponents.Cpu;
 using Gameplay.Spawners;
+using InMatchNarrativeSystem;
 using Scene_Management;
 using System;
 using System.Collections;
@@ -24,6 +25,7 @@ namespace Gameplay.Managers
         [SerializeField] GoalsManager _goalsManager;
         [SerializeField] AbilityTestingManager _abilityTestingManager;
         [SerializeField] GroundLevelSetter _groundLevelSetter;
+        [SerializeField] SpeechBubblesController _speechBublesController;
         [SerializeField] FieldSideData _leftSideData;
         [SerializeField] FieldSideData _rightSideData;
         
@@ -94,6 +96,7 @@ namespace Gameplay.Managers
             _ballManager?.SpawnBall();
             _ballManager?.Ball?.ConfigureTeammatePassThrough(_playersManager);
             _goalsManager?.SetCollidersEnabled(true);
+            _speechBublesController?.Initialize(_playersManager.Players);
             _leftScore = 0;
             _rightScore = 0;
             _matchStartTime = Time.time;
