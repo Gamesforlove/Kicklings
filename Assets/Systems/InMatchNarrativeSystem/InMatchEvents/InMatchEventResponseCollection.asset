@@ -14,11 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InMatchNarrativeSystem.InMatchEventResponseCollection
   eventResponses:
   - <Role>k__BackingField: 0
-    <Event>k__BackingField: 0
-    <LineText>k__BackingField: I'm player
+    <Event>k__BackingField: 1
+    <LineText>k__BackingField: Easy!
   - <Role>k__BackingField: 1
-    <Event>k__BackingField: 0
-    <LineText>k__BackingField: I'm opponent
+    <Event>k__BackingField: 1
+    <LineText>k__BackingField: It was the wind!
   - <Role>k__BackingField: 2
-    <Event>k__BackingField: 0
-    <LineText>k__BackingField: I'm crowd
+    <Event>k__BackingField: 1
+    <LineText>k__BackingField: What was the score?
+  - <Role>k__BackingField: 0
+    <Event>k__BackingField: 4
+    <LineText>k__BackingField: That ball is fake..
+  - <Role>k__BackingField: 1
+    <Event>k__BackingField: 4
+    <LineText>k__BackingField: That's all you can
+  - <Role>k__BackingField: 2
+    <Event>k__BackingField: 4
+    <LineText>k__BackingField: Again!??
+  - <Role>k__BackingField: 0
+    <Event>k__BackingField: 2
+    <LineText>k__BackingField: No way!
+  - <Role>k__BackingField: 1
+    <Event>k__BackingField: 2
+    <LineText>k__BackingField: My leg hurts...
+  - <Role>k__BackingField: 2
+    <Event>k__BackingField: 2
+    <LineText>k__BackingField: Offside!!

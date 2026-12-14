@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8558820794024898299}
-  - component: {fileID: 2498873774232208936}
+  - component: {fileID: 6553574304323665627}
   m_Layer: 0
   m_Name: SpeechBublesController
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2498873774232208936
+--- !u!114 &6553574304323665627
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,13 +41,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 6634749588738367528}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d90a1fda8e32db341bbad1c95d3d9f62, type: 3}
+  m_Script: {fileID: 11500000, guid: 4b14acdc3fe3a824ba88a8ab9926ee18, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InMatchNarrativeSystem.SpeechBublesController
-  _bubblePrefab: {fileID: 8371149917733076286, guid: 1f0976dcdce5fb24792e5ce0e76f5ad9, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::InMatchNarrativeSystem.SpeechBubblesController
   _eventsCollection: {fileID: 11400000, guid: 39b6c98c009628a4880877c49fdca7f3, type: 2}
   _mainCanvas: {fileID: 0}
-  _preloadAmount: 6
-  _maxBubblesAmount: 6
-  _minBubblesAmount: 3
+  _maxBubblesAmount: 5
+  _minBubblesAmount: 4
+  _maxWaitBetweenBubbles: 0.15
+  _minWaitBetweenBubbles: 0.1
+  _crowd:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _allBubbles: []

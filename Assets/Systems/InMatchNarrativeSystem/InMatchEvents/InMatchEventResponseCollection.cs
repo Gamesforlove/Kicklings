@@ -51,6 +51,8 @@ namespace InMatchNarrativeSystem
     public enum InMatchEventName
     {
         Goal,
+        PlayerScored,
+        OpponentScored,
         Beam,
         Out,
         EndIn30,

@@ -12148,6 +12148,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1033030648}
     m_Modifications:
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: _mainCanvas
+      value: 
+      objectReference: {fileID: 262713361}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[0]'
+      value: 
+      objectReference: {fileID: 381359450}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2062724240}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1579497656}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[3]'
+      value: 
+      objectReference: {fileID: 542841029}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1817281368}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[5]'
+      value: 
+      objectReference: {fileID: 462941329}
+    - target: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+      propertyPath: '_crowd.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1747108957}
     - target: {fileID: 6634749588738367528, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
       propertyPath: m_Name
       value: SpeechBublesController
@@ -12192,50 +12224,27 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2498873774232208936, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6634749588738367528, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2056488350782483445}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
 --- !u!4 &2056488350782483443 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8558820794024898299, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
   m_PrefabInstance: {fileID: 2056488350782483442}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2056488350782483444 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6634749588738367528, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
+--- !u!114 &2056488350782483445 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6553574304323665627, guid: eb579683a59cc924b982a5c048d084b1, type: 3}
   m_PrefabInstance: {fileID: 2056488350782483442}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2056488350782483445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056488350782483444}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b14acdc3fe3a824ba88a8ab9926ee18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InMatchNarrativeSystem.SpeechBubblesController
-  _eventsCollection: {fileID: 11400000, guid: 39b6c98c009628a4880877c49fdca7f3, type: 2}
-  _mainCanvas: {fileID: 262713361}
-  _maxBubblesAmount: 6
-  _minBubblesAmount: 3
-  _crowd:
-  - {fileID: 381359450}
-  - {fileID: 2062724240}
-  - {fileID: 1579497656}
-  - {fileID: 542841029}
-  - {fileID: 1817281368}
-  - {fileID: 462941329}
-  - {fileID: 1747108957}
-  _allBubbles: []
 --- !u!1001 &5306019986413277235
 PrefabInstance:
   m_ObjectHideFlags: 0

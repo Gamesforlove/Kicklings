@@ -47,6 +47,14 @@ namespace Gameplay.Goal
             if (!other.gameObject.GetComponent<BallScript>()) return;
         
             EventBus<GoalEvent>.Raise(new GoalEvent(_scoringSideData, _scoredSideData));
+
+
+            if (_scoredSideData.SideType == FieldSideType.None) return;
+
+            if (_scoredSideData.SideType == FieldSideType.Left)
+                EventBus<OpponentScored>.Raise(new OpponentScored());
+            else
+                EventBus<PlayerScored>.Raise(new PlayerScored());
         }
     }
 }

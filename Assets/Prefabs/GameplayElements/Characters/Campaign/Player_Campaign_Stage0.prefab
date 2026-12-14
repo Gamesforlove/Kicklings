@@ -913,7 +913,7 @@ MonoBehaviour:
   _bubblePrefab: {fileID: 8371149917733076286, guid: 1f0976dcdce5fb24792e5ce0e76f5ad9, type: 3}
   _bubbleText: {fileID: 0}
   _bubble: {fileID: 0}
-  _fadeDuration: 1
+  _fadeDuration: 2.5
 --- !u!1 &667430065340491790
 GameObject:
   m_ObjectHideFlags: 0

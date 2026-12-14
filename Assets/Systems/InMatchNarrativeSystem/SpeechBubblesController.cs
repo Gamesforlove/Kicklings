@@ -13,6 +13,8 @@ namespace InMatchNarrativeSystem
         [SerializeField] private Canvas _mainCanvas;
         [SerializeField] private short _maxBubblesAmount = 6;
         [SerializeField] private short _minBubblesAmount = 3;
+        [SerializeField] private float _maxWaitBetweenBubbles = 0.5f;
+        [SerializeField] private float _minWaitBetweenBubbles = 0.2f;
 
         [SerializeField] private List<Transform> _crowd;
         /*   [SerializeField] private List<BubbleController> _players;
@@ -82,12 +84,16 @@ namespace InMatchNarrativeSystem
         }
         private void OnEnable()
         {
-            EventBus<GoalEvent>.OnEvent += ThrowSpeechBubbles;
+            //EventBus<GoalEvent>.OnEvent += ThrowSpeechBubbles;
+            EventBus<PlayerScored>.OnEvent += ThrowSpeechBubbles;
+            EventBus<OpponentScored>.OnEvent += ThrowSpeechBubbles;
             EventBus<OutEvent>.OnEvent += ThrowSpeechBubbles;
         }
         private void OnDisable()
         {
-            EventBus<GoalEvent>.OnEvent -= ThrowSpeechBubbles;
+            //EventBus<GoalEvent>.OnEvent -= ThrowSpeechBubbles;
+            EventBus<PlayerScored>.OnEvent -= ThrowSpeechBubbles;
+            EventBus<OpponentScored>.OnEvent -= ThrowSpeechBubbles;
             EventBus<OutEvent>.OnEvent -= ThrowSpeechBubbles;
         }
         private void SubscribeToEvent<T>() where T : IEvent
@@ -138,6 +144,7 @@ namespace InMatchNarrativeSystem
 
                     _eventsCollection.TryGetRandomResponse(eventName, bubble.Role, out EventResponse response);
                     activeRoutines.Add(bubble.EnableAndFadeOut(response));
+                    yield return new WaitForSecondsRealtime(Random.Range(_minWaitBetweenBubbles, _maxWaitBetweenBubbles));
                 }
 
                 foreach (Coroutine routine in activeRoutines)
